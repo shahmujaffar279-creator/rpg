@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0d0f17;
+    color: #ede7d9;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-pixel {
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Classic stone & burnished amber RPG panel frame */
+.rpg-panel {
+  background: rgba(16, 19, 30, 0.94);
+  border: 2px solid #574a38;
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 188, 118, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.rpg-panel-subtle {
+  background: rgba(14, 17, 27, 0.88);
+  border: 1px solid rgba(168, 141, 98, 0.32);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.rpg-btn {
+  border: 1px solid rgba(196, 158, 92, 0.45);
+  background: linear-gradient(180deg, #272c40 0%, #191d2c 100%);
+  color: #f3ead8;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 140ms ease,
+              border-color 140ms ease,
+              opacity 140ms ease;
+}
+
+.rpg-btn:hover:not(:disabled) {
+  border-color: #eab75a;
+  background: linear-gradient(180deg, #323952 0%, #22273a 100%);
+  transform: translateY(-1px);
+}
+
+.rpg-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.rpg-btn-primary {
+  border: 1px solid #f2c46d;
+  background: linear-gradient(180deg, #c97f27 0%, #8f4f12 100%);
+  color: #fff7e6;
+  box-shadow: 0 4px 16px rgba(217, 130, 34, 0.32), inset 0 1px 0 rgba(255, 232, 184, 0.45);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter 140ms ease,
+              box-shadow 140ms ease;
+}
+
+.rpg-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(235, 148, 42, 0.42), inset 0 1px 0 rgba(255, 239, 198, 0.55);
+}
+
+.rpg-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Battle animations */
+@keyframes float-idle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes float-boss {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.015); }
+}
+
+@keyframes lunge-right {
+  0% { transform: translateX(0); }
+  35% { transform: translateX(52px) scale(1.06); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes lunge-left {
+  0% { transform: translateX(0); }
+  35% { transform: translateX(-52px) scale(1.06); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes hit-shake {
+  0%, 100% { transform: translateX(0); filter: brightness(1); }
+  20% { transform: translateX(-10px); filter: brightness(3) saturate(0.2); }
+  45% { transform: translateX(9px); filter: brightness(2.4); }
+  70% { transform: translateX(-5px); filter: brightness(1.6); }
+}
+
+@keyframes arena-shake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-7px, 4px); }
+  35% { transform: translate(6px, -4px); }
+  55% { transform: translate(-4px, -3px); }
+  75% { transform: translate(4px, 2px); }
+}
+
+@keyframes dmg-pop {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -18px) scale(1.18); }
+  80% { opacity: 1; transform: translate(-50%, -36px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -52px) scale(0.9); }
+}
+
+@keyframes ember-rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.5; }
+  100% { transform: translateY(-90px) translateX(22px); opacity: 0; }
+}
+
+.anim-idle { animation: float-idle 2.4s ease-in-out infinite; }
+.anim-boss { animation: float-boss 3.1s ease-in-out infinite; }
+.anim-lunge-right { animation: lunge-right 340ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-lunge-left { animation: lunge-left 340ms cubic-bezier(0.16, 1, 0.3, 1); }
+.anim-hit { animation: hit-shake 320ms ease-out; }
+.anim-arena-shake { animation: arena-shake 280ms ease-out; }
+.anim-dmg-pop { animation: dmg-pop 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-idle,
+  .anim-boss,
+  .anim-lunge-right,
+  .anim-lunge-left,
+  .anim-hit,
+  .anim-arena-shake {
+    animation: none !important;
+  }
+}
+
+/* Subtle custom scrollbars for RPG modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 12, 20, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(186, 146, 82, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 180, 96, 0.65);
+}

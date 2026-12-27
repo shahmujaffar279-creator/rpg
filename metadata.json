@@ -1,0 +1,6 @@
+{
+  "name": "Emberdeep",
+  "description": "A 2D top-down pixel-art dungeon RPG with turn-based combat, multi-floor exploration, loot collection, a retro chiptune soundtrack, 16 fantasy creatures, a 12-node skill tree, and the final boss Malakor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
